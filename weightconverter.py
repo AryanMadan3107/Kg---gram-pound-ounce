@@ -7,6 +7,12 @@ def kgconversion():
         g=kg*1000
         gramentry.delete(0,END)
         gramentry.insert(0,g)
+        Lbs=kg*2.20462
+        poundentry.delete(0,END)
+        poundentry.insert(0,Lbs)
+        Ounce=kg*35.274
+        ounceentry.delete(0,END)
+        ounceentry.insert(0,Ounce)
     except ValueError:
         print("Wrong input")
 
@@ -23,7 +29,7 @@ kglbl.grid(row=0,column=0,pady=70,padx=20)
 kgentry=Entry(root)
 kgentry.grid(row=0,column=1,pady=70,padx=60)
 
-kgbutton=Button(root,text="Enter kg:",font=("Arial",20),bg="White",fg="#86bff8",command=kgconversion)
+kgbutton=Button(root,text="Click to convert",font=("Arial",20),bg="White",fg="#86bff8",command=kgconversion)
 kgbutton.grid(row=0,column=2)
 
 gramlbl=Label(root,text="Gram",font=("Arial",20),bg="#86bff8",fg="White")
@@ -33,8 +39,16 @@ gramentry=Entry(root)
 gramentry.grid(row=2,column=0)
 
 poundlbl=Label(root,text="Pound",font=("Arial",20),bg="#86bff8",fg="White")
-poundlbl.grid(row=3,column=1)
+poundlbl.grid(row=1,column=1)
 
 poundentry=Entry(root)
+poundentry.grid(row=2,column=1)
+
+ouncelbl=Label(root,text="Ounce",font=("Arial",20),bg="#86bff8",fg="White")
+ouncelbl.grid(row=1,column=2)
+
+ounceentry=Entry(root)
+ounceentry.grid(row=2,column=2)
+
 
 root.mainloop()
